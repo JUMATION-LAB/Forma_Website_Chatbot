@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14261b">
+  <title>Forma Supply — Everyday tech</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23192920'/%3E%3Cpath fill='%23d9fa78' d='M12 44l13-27h8L20 44zm14 0l13-27h8L34 44z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="products.js"></script>
+  <script defer src="store.js"></script>
+</head>
+
+<body>
+  <header class="top">
+    <div class="shell bar">
+      <a class="brand" href="./" aria-label="Forma Supply home"><span class="mark"
+          aria-hidden="true"><i></i><i></i><i></i></span>Forma Supply</a>
+      <nav aria-label="Shop categories"><a href="#catalog" data-nav="All" aria-current="page">Shop all</a><a
+          href="#catalog" data-nav="Audio">Audio</a><a href="#catalog" data-nav="Wearables">Wearables</a><a
+          href="#catalog" data-nav="Accessories">Accessories</a></nav>
+      <button class="bag" id="bagButton" aria-label="Open shopping bag"><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 7.5h14l1 13H4l1-13Z M8.5 8V6a3.5 3.5 0 0 1 7 0v2" />
+        </svg><span>Bag</span><b id="bagCount">0</b></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-label="Featured audio collection">
+      <div class="rings" aria-hidden="true"></div>
+      <div class="pitch">
+        <div class="eyebrow"><span></span>FEATURED COLLECTION</div>
+        <h1>The sound edit<span>.</span></h1>
+        <p>Headphones, earbuds, and speakers for everyday listening.</p><button id="shopAudio" class="primary">Shop
+          audio</button>
+      </div>
+      <img class="heroPhoto" src="images/airpods-max.webp" alt="Silver AirPods Max over-ear headphones"
+        fetchpriority="high">
+      <button class="heroLabel" id="featured"><i></i>AirPods Max · Silver</button>
+    </section>
+    <section id="catalog" aria-labelledby="catalogTitle">
+      <div class="sectionTop">
+        <div>
+          <h2 id="catalogTitle">Shop the collection</h2>
+          <p id="count" aria-live="polite"></p>
+        </div>
+        <label class="sort"><svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h11M4 18h6" />
+          </svg><select id="sort" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select><span>⌄</span></label>
+      </div>
+      <div class="tools">
+        <div class="chips" id="categories" role="group" aria-label="Filter by category"></div><label
+          class="stockFilter"><input id="inStock" type="checkbox"> In stock only</label>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+  <footer class="shell"><span>Forma Supply</span><span>Demo catalog · Prices in UGX</span></footer>
+  <dialog id="dialog">
+    <div class="dialogTop">
+      <h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button>
+    </div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <p class="toast" role="status" id="toast"></p>
+
+  <!-- Chatbot Helper -->
+  <div class="shopping-helper">
+    <div id="helper-panel" class="helper-panel" hidden>
+      <span class="close-panel"  id="close-panel">X</span>
+      <strong>Forma shopping helper</strong>
+      <p>Hi! I’m your shopping helper.</p>
+    </div>
+
+    <button id="helper-button" class="helper-button" type="button" aria-label="Open shopping helper"
+      aria-controls="helper-panel" aria-expanded="false">
+      <span class="helper-mascot">
+        <!-- MASCOT PLACEHOLDER: Replace the image below with your mascot markup. -->
+        <img src="images/formaAgent.jpg" alt="">
+        <!-- END MASCOT PLACEHOLDER -->
+      </span>
+    </button>
+  </div>
+
+</body>
+
+</html>
